@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>VR Audio — Orçamentos</title>
-<meta name="claude:search" content="Sistema de orçamentos para uma fábrica de caixas acústicas profissionais (line array, subwoofer, acessórios). Monta-se a proposta escolhendo produtos de um catálogo, pré-visualiza-se o PDF em A4 e envia-se ao cliente por WhatsApp, e-mail ou PDF; pedidos aprovados viram parcelas com lembretes de vencimento de boleto pelo WhatsApp. Visual preto e azul ciano, com painel de propostas, catálogo editável e dados da empresa.">
+<meta name="claude:search" content="Sistema de orçamentos com painel de vendas (gráfico mensal, funil de conversão, alertas e mais vendidos) para uma fábrica de caixas acústicas profissionais (line array, subwoofer, acessórios). Monta-se a proposta escolhendo produtos de um catálogo, pré-visualiza-se o PDF em A4 e envia-se ao cliente por WhatsApp, e-mail ou PDF; pedidos aprovados viram parcelas com lembretes de vencimento de boleto pelo WhatsApp. Visual preto e azul ciano, com painel de propostas, catálogo editável e dados da empresa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:ital,wght@0,600;0,700;1,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -117,19 +117,81 @@ textarea{min-height:80px;resize:vertical}
 @media(max-width:520px){.q,.pa{grid-template-columns:1fr}.q .tot,.pa .tot{text-align:left;font-size:20px}.q h3,.pa h3{font-size:18px}.pa .acts>span[style]{display:none}.pa .acts .btn.wa{flex:1 1 100%}}
 .q select{width:auto;min-height:36px;padding:4px 8px;font-size:14px}
 </style>
+<style>
+.dtop{background:var(--blk);color:#fff}
+.dtop .wrap{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;padding-block:26px 22px}
+.dtop small{color:#98a3b0;font-size:14px;display:block;margin-bottom:6px}
+.dtop h1{font-size:clamp(30px,4.6vw,48px);font-style:italic;max-width:780px}
+.dtop h1 b{color:var(--cy)}
+.dgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px;margin-top:-1px;padding-top:18px}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.dcard h2{font-size:20px;display:flex;align-items:center;gap:8px;justify-content:space-between;margin-bottom:14px}
+.dcard h2 a{font:600 14px Manrope,sans-serif;color:var(--cyd);text-decoration:none}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:1/-1}
+@media(max-width:1000px){.c3{grid-column:span 6}.c4,.c5,.c7,.c8{grid-column:1/-1}}
+.kp{display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden}
+.kp span{font-size:14px;color:var(--mute);font-weight:600}
+.kp strong{font:700 clamp(26px,3vw,36px)/1 "Saira Semi Condensed",sans-serif}
+.kp em{font-style:normal;font-size:13px;color:var(--mute)}
+.kp em b{font-weight:700}
+.kp.hot{background:var(--cy);border-color:var(--cy);color:#00131b}
+.kp.hot span,.kp.hot em{color:#00394d}
+.up{color:var(--ok)}.dn{color:var(--no)}
+.kp.hot .up{color:#00131b}
+.chart{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;align-items:end;height:220px;padding-top:24px}
+.col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;min-width:0}
+.col .bars{flex:1;width:100%;max-width:64px;position:relative;display:flex;align-items:flex-end}
+.col .ghost{position:absolute;left:0;right:0;bottom:0;border-radius:8px 8px 3px 3px;background:light-dark(#e6ebf0,#232930)}
+.col .fill{position:relative;width:100%;border-radius:8px 8px 3px 3px;background:light-dark(#9fb3c4,#4a5a68);min-height:2px}
+.col.now .fill{background:var(--cy)}
+.col .v{font:700 14px "Saira Semi Condensed",sans-serif;white-space:nowrap}
+.col .v i{font-style:normal}
+.col .m{font-size:13px;color:var(--mute);text-transform:capitalize}
+.col.now .m{color:var(--ink);font-weight:700}
+.leg{display:flex;gap:14px;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.fun{display:grid;gap:14px}
+.fun div{display:grid;gap:6px}
+.fun .row{display:flex;justify-content:space-between;font-size:14px}
+.fun .row b{font-family:"Saira Semi Condensed",sans-serif;font-size:18px}
+.fun .tr{height:14px;border-radius:99px;background:light-dark(#e6ebf0,#232930);overflow:hidden}
+.fun .tr i{display:block;height:100%;border-radius:99px;background:var(--ink)}
+.fun div:last-child .tr i{background:var(--cy)}
+.fun p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.att{display:grid;gap:8px}
+.at{display:flex;gap:12px;align-items:center;padding:12px;border-radius:12px;background:var(--bg);flex-wrap:wrap}
+.at .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.at div{flex:1 1 180px}
+.at b{display:block}
+.at small{color:var(--mute);font-size:13px}
+.tops{display:grid;gap:12px}
+.tp{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-size:14px}
+.tp b{font-weight:700}
+.tp span{color:var(--mute);text-align:right}
+.tp .tr{grid-column:1/-1;height:8px;border-radius:99px;background:light-dark(#e6ebf0,#232930);overflow:hidden}
+.tp .tr i{display:block;height:100%;background:var(--cy);border-radius:99px}
+.lhd{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:28px 0 0}
+.lhd h2{font-size:24px}
+@media(max-width:600px){.dtop .wrap{padding-block:18px}.dtop .btn{display:none}.dgrid{gap:10px;padding-top:12px}.dcard{padding:14px;border-radius:14px}.kp strong{font-size:26px}.chart{height:180px;gap:6px}.col .v{font-size:12px}.col .v i{display:none}.dcard h2{flex-wrap:wrap}.dcard h2 .leg{flex:1 1 100%}}
+</style>
 <section class="view" id="v-orcamentos">
-  <div class="hero"><div class="wrap">
-    <div>
-      <h1 id="heroT">Propostas <b>VR Audio</b></h1>
-      <p id="heroS">Monte, envie e acompanhe cada orçamento num só lugar.</p>
-      <div class="kpis">
-        <div class="kpi a"><span>Em negociação</span><strong id="k1">—</strong></div>
-        <div class="kpi"><span>Aprovados no mês</span><strong id="k2">—</strong></div>
-        <div class="kpi"><span>Taxa de aprovação</span><strong id="k3">—</strong></div>
-      </div>
-    </div>
+  <div class="dtop"><div class="wrap">
+    <div><small id="dHi"></small><h1 id="heroT">Painel de vendas</h1></div>
   </div></div>
   <div class="wrap">
+    <div class="dgrid">
+      <div class="dcard kp hot c3"><span>Em negociação</span><strong id="k1">—</strong><em id="k1s"></em></div>
+      <div class="dcard kp c3"><span>Fechado no mês</span><strong id="k2">—</strong><em id="k2s"></em></div>
+      <div class="dcard kp c3"><span>Taxa de conversão</span><strong id="k3">—</strong><em id="k3s"></em></div>
+      <div class="dcard kp c3"><span>A receber em 30 dias</span><strong id="k4">—</strong><em id="k4s"></em></div>
+
+      <div class="dcard c8"><h2>Vendas fechadas por mês <span class="leg"><span><i style="background:var(--cy)"></i>Fechado</span><span><i style="background:light-dark(#e6ebf0,#232930)"></i>Orçado</span></span></h2><div class="chart" id="dChart"></div></div>
+      <div class="dcard c4"><h2>Funil de propostas</h2><div class="fun" id="dFun"></div></div>
+
+      <div class="dcard c7"><h2>Precisa de atenção <a href="#recebimentos">Recebimentos →</a></h2><div class="att" id="dAtt"></div></div>
+      <div class="dcard c5"><h2>Mais vendidos</h2><div class="tops" id="dTop"></div></div>
+    </div>
+    <div class="lhd"><h2>Todos os orçamentos</h2></div>
     <div class="bar">
       <input id="qs" type="search" placeholder="Buscar por cliente, cidade ou número">
       <div class="filt" id="qf"></div>
@@ -496,15 +558,52 @@ const numS=q=>'Nº '+String(q.num).padStart(4,'0');
 const blank=()=>({id:uid(),num:nextNum(),data:today(),status:'rascunho',cli:{nome:'',emp:'',tel:'',mail:'',doc:'',cid:''},itens:[],desc:0,frete:0,pag:'50% de entrada + 50% na entrega',prazo:'20 a 30 dias úteis',val:15,fretet:'CIF — incluso',obs:''});
 
 // ---------- dashboard
+const mk=s=>(s||'').slice(0,7);
+const mAdd=(m,n)=>{const[y,mo]=m.split('-').map(Number);const d=new Date(y,mo-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const mName=m=>{const[y,mo]=m.split('-').map(Number);return new Date(y,mo-1,1).toLocaleDateString('pt-BR',{month:'short'}).replace('.','')};
+const sumT=L=>L.reduce((s,q)=>s+calc(q).tot,0);
+const pct=(a,b)=>b?Math.round((a-b)/b*100):null;
+const firstName=q=>(q.cli.nome||q.cli.emp||'').replace(/\s*\(.*\)/,'').split(' ')[0];
+function setSt(q,s){q.status=s;if(s==='aprovado'&&!q.aprov)q.aprov=today();if(s==='enviado'&&!q.env)q.env=today()}
 function renderDash(){
-  const m=today().slice(0,7);
-  const open=Q.filter(q=>q.status==='enviado');const apm=Q.filter(q=>q.status==='aprovado'&&(q.data||'').slice(0,7)===m);
-  const dec=Q.filter(q=>q.status==='aprovado'||q.status==='recusado');
-  const so=open.reduce((s,q)=>s+calc(q).tot,0);
-  $('#k1').textContent=brlK(so);$('#k2').textContent=brlK(apm.reduce((s,q)=>s+calc(q).tot,0));
-  $('#k3').textContent=dec.length?Math.round(Q.filter(q=>q.status==='aprovado').length/dec.length*100)+'%':'—';
-  $('#heroT').innerHTML=open.length?`<b>${esc(brlK(so))}</b> em propostas aguardando resposta`:'Propostas <b>VR Audio</b>';
-  $('#heroS').textContent=open.length?`${open.length} orçamento${open.length>1?'s':''} enviado${open.length>1?'s':''} — acompanhe e feche.`:'Monte, envie e acompanhe cada orçamento num só lugar.';
+  const m=today().slice(0,7),pm=mAdd(m,-1),h=new Date().getHours();
+  $('#dHi').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+' · '+new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  const sent=Q.filter(q=>q.status==='enviado'),apr=Q.filter(q=>q.status==='aprovado'),rec=Q.filter(q=>q.status==='recusado');
+  const aD=q=>q.aprov||q.data;
+  const fM=sumT(apr.filter(q=>mk(aD(q))===m)),fP=sumT(apr.filter(q=>mk(aD(q))===pm));
+  const so=sumT(sent);
+  $('#heroT').innerHTML=sent.length?`<b>${esc(brlK(so))}</b> em propostas esperando resposta`:fM?`<b>${esc(brlK(fM))}</b> fechados este mês`:'Painel de <b>vendas</b>';
+  $('#k1').textContent=brlK(so);$('#k1s').textContent=sent.length+(sent.length===1?' proposta enviada':' propostas enviadas');
+  $('#k2').textContent=brlK(fM);const d=pct(fM,fP);
+  $('#k2s').innerHTML=d===null?esc(apr.filter(q=>mk(aD(q))===m).length+' pedidos fechados'):`<b class="${d>=0?'up':'dn'}">${d>=0?'▲':'▼'} ${Math.abs(d)}%</b> vs ${esc(mName(pm))}`;
+  const dec=apr.length+rec.length;$('#k3').textContent=dec?Math.round(apr.length/dec*100)+'%':'—';
+  $('#k3s').textContent=dec?`${apr.length} de ${dec} propostas respondidas`:'Sem respostas ainda';
+  const op=R.filter(p=>p.status!=='pago');const r30=op.filter(p=>dias(p.venc)<=30);const atr=op.filter(p=>dias(p.venc)<0);
+  $('#k4').textContent=brlK(r30.reduce((s,p)=>s+p.valor,0));
+  $('#k4s').innerHTML=atr.length?`<b class="dn">${esc(brlK(atr.reduce((s,p)=>s+p.valor,0)))} em atraso</b>`:esc(r30.length+(r30.length===1?' parcela':' parcelas'));
+  // chart
+  const ms=Array.from({length:6},(_,k)=>mAdd(m,k-5));
+  const data=ms.map(x=>({m:x,f:sumT(apr.filter(q=>mk(aD(q))===x)),o:sumT(Q.filter(q=>mk(q.data)===x))}));
+  const mx=Math.max(1,...data.map(x=>Math.max(x.f,x.o)));
+  $('#dChart').innerHTML=data.map(x=>`<div class="col${x.m===m?' now':''}"><span class="v">${x.f?'<i>R$ </i>'+esc(brlK(x.f).replace('R$ ','')):'—'}</span><div class="bars"><div class="ghost" style="height:${x.o/mx*100}%"></div><div class="fill" style="height:${x.f/mx*100}%"></div></div><span class="m">${esc(mName(x.m))}</span></div>`).join('');
+  // funnel
+  const all=Q.length,env=Q.filter(q=>q.status!=='rascunho').length;
+  const F=[['Orçamentos criados',all,sumT(Q)],['Enviados ao cliente',env,sumT(Q.filter(q=>q.status!=='rascunho'))],['Aprovados',apr.length,sumT(apr)]];
+  $('#dFun').innerHTML=F.map(([l,n,v])=>`<div><div class="row"><span>${l} · ${n}</span><b>${esc(brlK(v))}</b></div><div class="tr"><i style="width:${all?Math.max(n?4:0,n/all*100):0}%"></i></div></div>`).join('')+`<p>${env?Math.round(apr.length/env*100)+'% dos enviados viraram pedido.':'Envie propostas para ver a conversão.'}</p>`;
+  // attention
+  const A=[];
+  sent.forEach(q=>{const age=-dias(q.env||q.data),fu=q.fu&&-dias(q.fu)<3,vl=dias(addDays(q.data,q.val));
+    if(vl>=0&&vl<=3)A.push({o:0,c:'var(--warn)',t:`Proposta ${numS(q)} vence ${vl?'em '+vl+(vl>1?' dias':' dia'):'hoje'}`,s:`${q.cli.emp||q.cli.nome} · ${brl(calc(q).tot)}`,q,k:'fu'});
+    else if(age>=3&&!fu)A.push({o:1,c:'var(--cy)',t:`${q.cli.emp||q.cli.nome} sem resposta há ${age} dias`,s:`${numS(q)} · ${brl(calc(q).tot)}`,q,k:'fu'})});
+  const nr=R.filter(needs);if(nr.length)A.unshift({o:-1,c:'var(--no)',t:`${nr.length} lembrete${nr.length>1?'s':''} de pagamento para hoje`,s:'Parcelas vencendo ou vencidas',k:'rec'});
+  Q.filter(q=>q.status==='rascunho'&&-dias(q.data)>=2).forEach(q=>A.push({o:2,c:'var(--mute)',t:`Rascunho parado: ${q.cli.emp||q.cli.nome||'sem cliente'}`,s:`${numS(q)} · criado em ${fdate(q.data)}`,q,k:'ed'}));
+  A.sort((a,b)=>a.o-b.o);
+  $('#dAtt').innerHTML=A.length?A.slice(0,6).map(x=>`<div class="at"><span class="dot" style="background:${x.c}"></span><div><b>${esc(x.t)}</b><small>${esc(x.s)}</small></div>${
+    x.k==='rec'?'<a class="btn sm" href="#recebimentos">Ver lembretes</a>':x.k==='ed'?`<button class="btn sm" data-ed="${esc(x.q.id)}">Continuar</button>`:`<a class="btn sm wa" data-fu="${esc(x.q.id)}" target="_blank" rel="noopener" href="${esc(wa(x.q.cli.tel,`Olá${firstName(x.q)?', '+firstName(x.q):''}! Tudo bem? Conseguiu ver a proposta ${numS(x.q)} da ${E.nome||'VR Audio'}? Se quiser, ajusto quantidades, prazo ou forma de pagamento. Fico à disposição!`))}">Cobrar retorno</a>`}</div>`).join(''):'<div class="at"><span class="dot" style="background:var(--ok)"></span><div><b>Tudo em dia</b><small>Nenhuma proposta parada nem pagamento para lembrar.</small></div></div>';
+  // top products
+  const base=apr.length?apr:Q;const agg={};base.forEach(q=>q.itens.forEach(i=>{const a=agg[i.nome]||(agg[i.nome]={n:0,v:0});a.n+=i.qtd;a.v+=i.qtd*i.preco}));
+  const T5=Object.entries(agg).sort((a,b)=>b[1].v-a[1].v).slice(0,5);const tm=Math.max(1,...T5.map(x=>x[1].v));
+  $('#dTop').innerHTML=T5.length?T5.map(([n,a])=>`<div class="tp"><b>${esc(n)}</b><span>${a.n} un · ${esc(brlK(a.v))}</span><div class="tr"><i style="width:${a.v/tm*100}%"></i></div></div>`).join('')+(apr.length?'':'<p class="note" style="margin:0">Com base em todos os orçamentos (nenhum aprovado ainda).</p>'):'<p class="note" style="margin:0">Os produtos aparecem aqui quando houver orçamentos.</p>';
   const cnt=k=>k==='todos'?Q.length:Q.filter(q=>q.status===k).length;
   $('#qf').innerHTML=['todos',...Object.keys(ST)].map(k=>`<button data-f="${k}" class="${qfilt===k?'on':''}">${k==='todos'?'Todos':ST[k]} · ${cnt(k)}</button>`).join('');
   const s=$('#qs').value.trim().toLowerCase();
@@ -520,8 +619,10 @@ function renderDash(){
   $('#srcNote').textContent=live?'Salvo online — abre igual no celular e no computador.':'Modo local: os dados ficam só neste navegador.';
 }
 $('#qs').addEventListener('input',renderDash);
+$('#dAtt').addEventListener('click',e=>{const f=e.target.closest('[data-fu]');if(f){const q=Q.find(x=>x.id===f.dataset.fu);q.fu=today();putQ(q);setTimeout(renderDash,400);toast('Retorno cobrado — volto a avisar em 3 dias');return}
+ const d=e.target.closest('[data-ed]');if(d){cur=JSON.parse(JSON.stringify(Q.find(x=>x.id===d.dataset.ed)));location.hash='editor'}});
 $('#qf').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){qfilt=b.dataset.f;renderDash()}});
-$('#ql').addEventListener('change',e=>{if(!e.target.matches('[data-st]'))return;const q=Q.find(x=>x.id===e.target.closest('.q').dataset.id);q.status=e.target.value;putQ(q);renderDash();toast('Status: '+ST[q.status])});
+$('#ql').addEventListener('change',e=>{if(!e.target.matches('[data-st]'))return;const q=Q.find(x=>x.id===e.target.closest('.q').dataset.id);setSt(q,e.target.value);putQ(q);renderDash();toast('Status: '+ST[q.status])});
 $('#ql').addEventListener('click',e=>{if(e.target.closest('select'))return;const el=e.target.closest('.q');if(!el)return;const q=Q.find(x=>x.id===el.dataset.id);const a=e.target.closest('[data-a]')?.dataset.a||'ver';
   if(a==='del'){undoR=null;lastDel=JSON.parse(JSON.stringify(q));delQ(q.id);renderDash();toast('Orçamento '+numS(q)+' excluído',true);return}
   cur=JSON.parse(JSON.stringify(q));location.hash=a==='edit'?'editor':'proposta'});
@@ -577,10 +678,10 @@ function renderProp(){const q=cur;$('#paper').innerHTML=paperHTML(q);
   $('#p_mail').href='mailto:'+encodeURIComponent(q.cli.mail||'')+'?subject='+encodeURIComponent(`Proposta ${E.nome||'VR Audio'} ${numS(q)}`)+'&body='+encodeURIComponent(propText(q).replace(/\*/g,''));
   $('#p_hint').textContent=(ph?'WhatsApp: '+q.cli.tel:'Sem WhatsApp cadastrado — você escolhe o contato ao abrir.')+(q.cli.mail?' · E-mail: '+q.cli.mail:'');
   $('#p_st').value=q.status;$('#p_cob').hidden=q.status!=='aprovado'}
-const markSent=()=>{if(cur.status==='rascunho'){cur.status='enviado';$('#p_st').value='enviado';putQ(JSON.parse(JSON.stringify(cur)))}};
+const markSent=()=>{if(cur.status==='rascunho'){setSt(cur,'enviado');$('#p_st').value='enviado';putQ(JSON.parse(JSON.stringify(cur)))}};
 $('#p_wa').addEventListener('click',markSent);$('#p_mail').addEventListener('click',()=>{markSent();toast('Abrindo seu e-mail…')});
 $('#p_copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(propText(cur));toast('Texto copiado — é só colar');markSent()}catch(e){toast('Não deu para copiar aqui')}});
-$('#p_st').addEventListener('change',e=>{cur.status=e.target.value;$('#p_cob').hidden=cur.status!=='aprovado';putQ(JSON.parse(JSON.stringify(cur)));toast('Status: '+ST[cur.status])});
+$('#p_st').addEventListener('change',e=>{setSt(cur,e.target.value);$('#p_cob').hidden=cur.status!=='aprovado';putQ(JSON.parse(JSON.stringify(cur)));toast('Status: '+ST[cur.status])});
 $('#p_edit').addEventListener('click',()=>location.hash='editor');
 $('#p_dup').addEventListener('click',()=>{const n=JSON.parse(JSON.stringify(cur));Object.assign(n,{id:uid(),num:nextNum(),data:today(),status:'rascunho'});cur=n;location.hash='editor';toast('Cópia criada — '+numS(n))});
 // ---------- PDF: preview + generate
