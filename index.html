@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VR Audio — Orçamentos</title>
+<meta name="claude:search" content="Sistema de orçamentos para uma fábrica de caixas acústicas profissionais (line array, subwoofer, acessórios). Monta-se a proposta escolhendo produtos de um catálogo e envia-se ao cliente por WhatsApp, e-mail ou PDF; pedidos aprovados viram parcelas com lembretes de vencimento de boleto pelo WhatsApp. Visual preto e azul ciano, com painel de propostas, catálogo editável e dados da empresa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:ital,wght@0,600;0,700;1,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef1f4,#0b0d10);--card:light-dark(#fff,#16191e);--line:light-dark(#dde2e8,#272c33);--ink:light-dark(#0d1117,#eef2f6);--mute:light-dark(#5b6673,#98a3b0);--cy:#1fbff0;--cyd:light-dark(#0a86b0,#4fd0f7);--blk:#0a0b0d;--ok:light-dark(#0f8a4f,#3fd08a);--no:light-dark(#c0392b,#ff7a6b);--warn:light-dark(#b7791f,#f2b84b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Saira Semi Condensed",sans-serif;line-height:1.05;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0!important;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;padding-top:10px;font-size:13px;color:var(--mute)}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.top{background:var(--blk);color:#fff;position:sticky;top:0;z-index:20;border-bottom:1px solid #1d2228}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.top img{height:38px;display:block}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+.nav a{color:#b9c3cd;text-decoration:none;padding:10px 14px;border-radius:10px;font-weight:600;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+.nav a.on{background:#151a20;color:var(--cy)}
+.nav a.cta{background:var(--cy);color:#00131b}
+.nav svg{display:none;width:22px;height:22px}
+.newm{display:none!important;margin-left:auto}
+@media(max-width:760px){
+ .top .wrap{min-height:56px;flex-wrap:nowrap}
+ .top img{height:30px}
+ .newm{display:inline-flex!important}
+ .nav{position:fixed;left:0;right:0;bottom:0;margin:0;background:var(--blk);border-top:1px solid #232930;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:40;overflow:visible}
+ .nav a{flex-direction:column;justify-content:center;gap:2px;font-size:11px;padding:6px 2px;min-height:54px;position:relative;text-align:center}
+ .nav a span:not(.bdg){overflow:hidden;text-overflow:ellipsis;max-width:100%}
+ .nav svg{display:block}
+ .nav a.cta{display:none}
+ .nav .bdg{position:absolute;top:2px;left:calc(50% + 6px);margin:0}
+ .view{padding-bottom:calc(150px + env(safe-area-inset-bottom))!important}
+ .mbar{bottom:calc(63px + env(safe-area-inset-bottom))!important}
+ .toast{bottom:calc(140px + env(safe-area-inset-bottom))!important}
+}
+.bdg[hidden]{display:none!important}
+.bdg{background:#ff5a4a;color:#fff;border-radius:99px;font-size:12px;font-weight:800;min-width:20px;height:20px;display:inline-grid;place-items:center;padding:0 6px;margin-left:6px}
+</style>
+<header class="top"><div class="wrap">
+  <img src="logo.png" alt="VR Audio">
+  <nav class="nav" id="nav">
+    <a href="#orcamentos" data-v="orcamentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4M10 12h6M10 16h6"/></svg><span>Orçamentos</span></a>
+    <a href="#recebimentos" data-v="recebimentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Recebimentos</span><span class="bdg" id="nbdg" hidden></span></a>
+    <a href="#produtos" data-v="produtos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="14" r="3.5"/><circle cx="12" cy="7" r="1.2"/></svg><span>Produtos</span></a>
+    <a href="#empresa" data-v="empresa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6"/></svg><span>Empresa</span></a>
+    <a href="#novo" data-v="novo" class="cta"><span>+ Novo orçamento</span></a>
+  </nav>
+  <a href="#novo" class="btn pri sm newm">+ Novo</a>
+</div></header>
+
+<style>
+.btn{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 16px;min-height:44px;font-weight:700;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--cy);border-color:var(--cy);color:#00131b}
+.btn.dark{background:var(--blk);border-color:var(--blk);color:#fff}
+.btn.wa{background:#1fae5b;border-color:#1fae5b;color:#fff}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.chip{display:inline-block;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700}
+.s-rascunho{background:light-dark(#e9edf1,#252a31);color:var(--mute)}
+.s-enviado{background:light-dark(#dff4fc,#0d2f3c);color:var(--cyd)}
+.s-aprovado{background:light-dark(#dcf3e7,#10301f);color:var(--ok)}
+.s-recusado{background:light-dark(#fbe3e0,#3a1714);color:var(--no)}
+label{display:block;font-size:14px;font-weight:600;color:var(--mute);margin-bottom:4px}
+input,select,textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{min-height:80px;resize:vertical}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.note{font-size:13px;color:var(--mute)}
+.view{display:none;padding-bottom:120px}.view.on{display:block}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--blk);color:#fff;padding:12px 16px;border-radius:12px;display:none;gap:14px;align-items:center;z-index:50;box-shadow:0 8px 30px #0006;max-width:calc(100% - 32px)}
+.toast.on{display:flex}.toast button{background:none;border:0;color:var(--cy);font-weight:700;min-height:36px}
+.empty{padding:40px 16px;text-align:center;color:var(--mute)}
+</style>
+
+<!-- PAINEL -->
+<style>
+.hero{background:var(--blk);color:#fff;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1fr;gap:24px;align-items:center;padding-block:28px}
+.hero .kpis{max-width:760px}
+.hero h1{font-size:clamp(32px,5vw,52px);font-style:italic}
+.hero h1 b{color:var(--cy)}
+.hero p{color:#aeb8c3;margin:10px 0 20px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:#13171c;border:1px solid #232930;border-radius:14px;padding:14px}
+.kpi span{font-size:13px;color:#98a3b0;display:block}
+.kpi strong{font:700 clamp(20px,3vw,28px)/1.1 "Saira Semi Condensed",sans-serif;display:block;margin-top:4px}
+.kpi.a strong{color:var(--cy)}
+@media(max-width:760px){.hero .wrap{padding-block:20px;gap:14px}.hero p{margin:6px 0 14px;font-size:15px}.kpis{gap:6px}.kpi{padding:10px}.kpi span{font-size:12px}}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:20px 0 12px}
+.bar input{flex:1 1 220px}
+.filt{display:flex;gap:6px;flex-wrap:wrap}
+.filt button{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px;min-height:40px;font-weight:600;font-size:14px}
+.filt button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.qlist{display:grid;gap:10px}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:14px 16px;cursor:pointer;align-items:center}
+.q:hover{border-color:var(--cy)}
+.q h3{font-size:20px}
+.q .meta{font-size:14px;color:var(--mute)}
+.q .tot{font:700 22px "Saira Semi Condensed",sans-serif;text-align:right}
+.q .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+@media(max-width:520px){.q,.pa{grid-template-columns:1fr}.q .tot,.pa .tot{text-align:left;font-size:20px}.q h3,.pa h3{font-size:18px}.pa .acts>span[style]{display:none}.pa .acts .btn.wa{flex:1 1 100%}}
+.q select{width:auto;min-height:36px;padding:4px 8px;font-size:14px}
+</style>
+<section class="view" id="v-orcamentos">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1 id="heroT">Propostas <b>VR Audio</b></h1>
+      <p id="heroS">Monte, envie e acompanhe cada orçamento num só lugar.</p>
+      <div class="kpis">
+        <div class="kpi a"><span>Em negociação</span><strong id="k1">—</strong></div>
+        <div class="kpi"><span>Aprovados no mês</span><strong id="k2">—</strong></div>
+        <div class="kpi"><span>Taxa de aprovação</span><strong id="k3">—</strong></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="wrap">
+    <div class="bar">
+      <input id="qs" type="search" placeholder="Buscar por cliente, cidade ou número">
+      <div class="filt" id="qf"></div>
+    </div>
+    <div class="qlist" id="ql"></div>
+    <p class="note" id="srcNote"></p>
+  </div>
+</section>
+
+<!-- EDITOR -->
+<style>
+.ed{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;padding-top:20px;align-items:start}
+@media(max-width:900px){.ed{grid-template-columns:1fr}}
+.ed h2{font-size:26px;margin-bottom:12px}
+.box{padding:16px;margin-bottom:16px}
+.box h3{font-size:19px;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.box h3 i{font-style:normal;width:26px;height:26px;border-radius:8px;background:var(--cy);color:#00131b;display:grid;place-items:center;font-size:15px}
+.cats{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.cats button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 14px;min-height:40px;font-weight:600;font-size:14px}
+.cats button.on{background:var(--cy);border-color:var(--cy);color:#00131b}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pc{border:1px solid var(--line);background:var(--bg);border-radius:14px;padding:0;text-align:left;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.pc:hover{border-color:var(--cy)}
+.pc .im{height:110px;background:#0a0b0d;display:grid;place-items:center;overflow:hidden}
+.pc .im img{width:100%;height:110px;object-fit:cover;display:block}
+.pc .im svg{height:70%!important;width:auto!important}
+.pc .im svg{width:46%;height:auto;color:var(--cy)}
+.pc div.t{padding:8px 10px 10px}
+.pc b{display:block;font-size:14px;line-height:1.25}
+.pc small{color:var(--cyd);font-weight:700}
+.pc .n{position:absolute;top:6px;right:6px;background:var(--cy);color:#00131b;border-radius:99px;min-width:26px;height:26px;font-weight:800;font-size:13px;display:grid;place-items:center;padding:0 6px}
+.items{display:grid;gap:8px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.it .nm{font-weight:700}
+.it .ds{font-size:13px;color:var(--mute)}
+.it .row{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.it .row>div{flex:1 1 110px}
+.it .row label{font-size:12px}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--card);height:44px;width:max-content}
+.step button{width:40px;height:42px;border:0;background:none;font-size:20px;font-weight:700}
+.step input{width:46px;border:0;background:none;text-align:center;padding:0;min-height:0}
+.it .lt{font:700 18px "Saira Semi Condensed",sans-serif;text-align:right}
+.it .rm{border:0;background:none;color:var(--no);font-weight:700;font-size:14px;min-height:36px}
+.sum{position:sticky;top:84px}
+.sum .box{background:var(--blk);color:#fff;border-color:#232930}
+.sum .ln{display:flex;justify-content:space-between;padding:6px 0;color:#c3ccd5}
+.sum .ln.t{border-top:1px solid #2a3038;margin-top:8px;padding-top:12px;color:#fff}
+.sum .ln.t b{font:700 34px "Saira Semi Condensed",sans-serif;color:var(--cy)}
+.sum .acts{display:grid;gap:8px;margin-top:14px}
+.sum label{color:#98a3b0}
+.sum input,.sum select{background:#13171c;border-color:#2a3038;color:#fff}
+@media(max-width:900px){.sum{position:static}}
+.mbar{display:none}
+@media(max-width:520px){.ed h2{font-size:22px}.box{padding:14px 12px}.pgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.it .row>div{flex:1 1 90px}}
+@media(max-width:900px){.mbar{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--blk);color:#fff;padding:10px 16px;gap:10px;align-items:center;z-index:30;border-top:1px solid #232930}.mbar b{font:700 24px "Saira Semi Condensed",sans-serif;color:var(--cy);margin-right:auto}}
+</style>
+<section class="view" id="v-editor">
+  <div class="wrap">
+    <div class="ed">
+      <div>
+        <h2 id="edT">Novo orçamento</h2>
+        <div class="card box">
+          <h3><i>1</i>Cliente</h3>
+          <div class="grid2">
+            <div><label for="c_nome">Nome do contato</label><input id="c_nome" autocomplete="off"></div>
+            <div><label for="c_emp">Empresa / locadora</label><input id="c_emp"></div>
+            <div><label for="c_tel">WhatsApp</label><input id="c_tel" inputmode="tel" placeholder="(71) 99999-0000"></div>
+            <div><label for="c_mail">E-mail</label><input id="c_mail" type="email"></div>
+            <div><label for="c_doc">CPF / CNPJ</label><input id="c_doc"></div>
+            <div><label for="c_cid">Cidade / UF</label><input id="c_cid"></div>
+          </div>
+        </div>
+        <div class="card box">
+          <h3><i>2</i>Produtos <span class="note" style="margin-left:auto;font-family:Manrope">toque para adicionar</span></h3>
+          <div class="cats" id="cats"></div>
+          <div class="pgrid" id="pg"></div>
+        </div>
+        <div class="card box">
+          <h3><i>3</i>Itens do orçamento</h3>
+          <div class="items" id="items"></div>
+        </div>
+        <div class="card box">
+          <h3><i>4</i>Condições</h3>
+          <div class="grid2">
+            <div><label for="o_pag">Pagamento</label><select id="o_pag">
+              <option>PIX à vista (5% off já aplicado)</option><option>50% de entrada + 50% na entrega</option><option>Cartão em até 10x sem juros</option><option>Boleto 30/60/90 dias</option><option>A combinar</option></select></div>
+            <div><label for="o_prazo">Prazo de fabricação</label><select id="o_prazo">
+              <option>Pronta entrega</option><option>15 dias úteis</option><option selected>20 a 30 dias úteis</option><option>45 dias úteis</option></select></div>
+            <div><label for="o_val">Validade da proposta</label><select id="o_val"><option value="7">7 dias</option><option value="15" selected>15 dias</option><option value="30">30 dias</option></select></div>
+            <div><label for="o_frete_t">Frete</label><select id="o_frete_t"><option>CIF — incluso</option><option>FOB — por conta do cliente</option><option>Retirada na fábrica</option></select></div>
+          </div>
+          <div style="margin-top:12px"><label for="o_obs">Observações para o cliente</label><textarea id="o_obs" placeholder="Ex.: Acabamento em pintura texturizada preta, cases inclusos, garantia de 1 ano."></textarea></div>
+        </div>
+      </div>
+      <aside class="sum">
+        <div class="card box">
+          <h3 style="color:#fff">Resumo</h3>
+          <div class="ln"><span>Subtotal</span><span id="s_sub">R$ 0,00</span></div>
+          <div class="grid2" style="margin:8px 0">
+            <div><label for="o_desc">Desconto geral (%)</label><input id="o_desc" type="number" min="0" max="100" step="0.5" value="0" inputmode="decimal"></div>
+            <div><label for="o_frete">Valor do frete (R$)</label><input id="o_frete" type="number" min="0" step="10" value="0" inputmode="decimal"></div>
+          </div>
+          <div class="ln"><span>Desconto</span><span id="s_desc">– R$ 0,00</span></div>
+          <div class="ln"><span>Frete</span><span id="s_fre">R$ 0,00</span></div>
+          <div class="ln t"><span>Total</span><b id="s_tot">R$ 0,00</b></div>
+          <div class="acts">
+            <button class="btn pri" id="b_prev">Gerar proposta para o cliente →</button>
+            <button class="btn ghost" id="b_save" style="color:#fff;border-color:#2a3038">Salvar rascunho</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div class="mbar"><b id="m_tot">R$ 0,00</b><button class="btn pri" id="m_prev">Gerar proposta →</button></div>
+</section>
+
+<!-- PROPOSTA -->
+<style>
+.pv{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px;padding-top:20px;align-items:start}
+@media(max-width:900px){.pv{grid-template-columns:1fr}}
+.send{padding:16px;display:grid;gap:10px;position:sticky;top:84px}
+@media(max-width:560px){.send{grid-template-columns:1fr 1fr}.send>h3,.send>p,.send>div,.send>#p_cob{grid-column:1/-1}}
+.send h3{font-size:20px}
+@media(max-width:900px){.send{position:static;order:-1}}
+.paper{background:#fff;color:#111;border-radius:6px;box-shadow:0 10px 40px #0002;overflow:hidden;max-width:820px;width:100%;font-size:14px;color-scheme:light}
+.paper .ph{background:#0a0b0d;color:#fff;padding:22px 28px;display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}
+.paper .ph img{height:54px}
+.paper .ph .no{text-align:right;font-size:13px;color:#aab4be}
+.paper .ph .no b{display:block;font:700 26px "Saira Semi Condensed",sans-serif;color:#1fbff0}
+.paper .bd{padding:24px 28px}
+.paper .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-bottom:20px}
+.paper .lb{font-size:11px;font-weight:700;color:#0a86b0;margin-bottom:4px}
+.paper table{width:100%;border-collapse:collapse;margin-bottom:16px}
+.paper th{text-align:left;font-size:12px;color:#5b6673;border-bottom:2px solid #0a0b0d;padding:8px 6px}
+.paper td{padding:10px 6px;border-bottom:1px solid #e3e7eb;vertical-align:top}
+.paper td.r,.paper th.r{text-align:right;white-space:nowrap}
+.paper td small{color:#5b6673}
+.paper .tots{margin-left:auto;max-width:320px}
+.paper .tots div{display:flex;justify-content:space-between;padding:4px 0}
+.paper .tots .g{border-top:2px solid #0a0b0d;margin-top:6px;padding-top:10px;font:700 26px "Saira Semi Condensed",sans-serif}
+.paper .tots .g span:last-child{color:#0a86b0}
+.paper .cond{background:#f2f5f8;border-radius:8px;padding:14px 16px;margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.paper .ft{padding:14px 28px;border-top:4px solid #1fbff0;font-size:12px;color:#5b6673;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.paper .sig{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.paper .sig div{border-top:1px solid #999;padding-top:6px;font-size:12px;color:#5b6673;text-align:center}
+.paper .obs{margin-top:14px;white-space:pre-wrap}
+.paper .mu{display:none}
+@media(max-width:560px){.paper .uc{display:none}.paper .mu{display:inline}.paper .ph,.paper .bd{padding:16px}.paper .ph img{height:40px}.paper .ph .no b{font-size:22px}.paper .ft{padding:12px 16px}.paper td,.paper th{padding:8px 4px}}
+.paper.pdf .uc{display:table-cell}.paper.pdf .mu{display:none}.paper.pdf .ph,.paper.pdf .bd{padding:24px 28px}.paper.pdf .ph img{height:54px}
+</style>
+<section class="view" id="v-proposta">
+  <div class="wrap">
+    <div class="pv">
+      <div><div class="paper" id="paper"></div></div>
+      <aside class="card send">
+        <h3>Enviar ao cliente</h3>
+        <a class="btn wa" id="p_wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+        <button class="btn dark" id="p_pdf" hidden>Baixar PDF</button>
+        <a class="btn" id="p_mail" href="#">Enviar por e-mail</a>
+        <button class="btn" id="p_copy">Copiar texto da proposta</button>
+        <p class="note" id="p_hint" style="margin:0"></p>
+        <div><label for="p_st">Status</label><select id="p_st"><option value="rascunho">Rascunho</option><option value="enviado">Enviado</option><option value="aprovado">Aprovado</option><option value="recusado">Recusado</option></select></div>
+        <button class="btn pri" id="p_cob" hidden>Gerar parcelas / boletos</button>
+        <button class="btn ghost" id="p_edit">← Voltar e editar</button>
+        <button class="btn ghost" id="p_dup">Duplicar orçamento</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- RECEBIMENTOS -->
+<style>
+.rsec{margin-top:26px}
+.rsec>h2{font-size:24px;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+.rsec>p{margin:0 0 12px}
+.pa{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;padding:14px 16px;align-items:center}
+.pa.hl{border:2px solid var(--cy)}
+.pa h3{font-size:20px}
+.pa .meta{font-size:14px;color:var(--mute)}
+.pa .tot{font:700 22px "Saira Semi Condensed",sans-serif;text-align:right}
+.pa .acts{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.c-venc{background:light-dark(#fbe3e0,#3a1714);color:var(--no)}
+.c-hoje{background:light-dark(#fdf0d8,#3a2a0c);color:var(--warn)}
+.c-antes{background:light-dark(#dff4fc,#0d2f3c);color:var(--cyd)}
+.c-futuro{background:light-dark(#e9edf1,#252a31);color:var(--mute)}
+.c-pago{background:light-dark(#dcf3e7,#10301f);color:var(--ok)}
+details.cfg{margin-top:26px;padding:4px 16px}
+details.cfg summary{cursor:pointer;font-weight:700;min-height:48px;display:flex;align-items:center}
+details.cfg textarea{min-height:130px;font-size:15px}
+dialog{border:0;border-radius:18px;background:var(--card);color:var(--ink);padding:0;width:min(560px,calc(100% - 24px));max-height:calc(100% - 24px)}
+dialog::backdrop{background:#000a}
+dialog form{padding:20px;display:grid;gap:12px}
+dialog h3{font-size:24px}
+dialog .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px}
+.prev{background:var(--bg);border-radius:12px;padding:12px;font-size:14px}
+.prev div{display:flex;justify-content:space-between;padding:3px 0}
+</style>
+<section class="view" id="v-recebimentos">
+  <div class="hero"><div class="wrap" style="grid-template-columns:1fr">
+    <div>
+      <h1 id="rT">Recebimentos</h1>
+      <p id="rS">Lembre o cliente antes do vencimento, no dia e depois, com um toque.</p>
+      <div class="kpis">
+        <div class="kpi" style="border-color:#5a2420"><span>Em atraso</span><strong id="r1" style="color:#ff7a6b">—</strong></div>
+        <div class="kpi a"><span>Vence em 7 dias</span><strong id="r2">—</strong></div>
+        <div class="kpi"><span>Recebido no mês</span><strong id="r3">—</strong></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="wrap">
+    <div class="bar" style="justify-content:space-between"><p class="note" style="margin:0">Cada parcela vem de um orçamento aprovado.</p><button class="btn pri" id="rNew">+ Gerar parcelas</button></div>
+    <div class="rsec"><h2>Lembrar hoje <span class="chip c-antes" id="rqN">0</span></h2><p class="note">Avisos antes do vencimento, no dia, e a cada 3 dias quando vencido. Toque em “Lembrar” e o WhatsApp abre com a mensagem pronta.</p><div class="qlist" id="rq"></div></div>
+    <div class="rsec"><h2>Em aberto</h2><div class="qlist" id="ra"></div></div>
+    <div class="rsec"><h2>Pagas</h2><div class="qlist" id="rp"></div></div>
+    <details class="card cfg"><summary>Mensagens de lembrete</summary>
+      <div style="display:grid;gap:12px;padding-bottom:16px">
+        <p class="note" style="margin:0">Use: {nome} {valor} {vencimento} {dias} {parcela} {pedido} {pagamento} {empresa}. O {pagamento} junta linha digitável, link do boleto e PIX.</p>
+        <div style="max-width:220px"><label for="t_dAviso">Avisar quantos dias antes</label><input id="t_dAviso" data-t="dAviso" type="number" min="1" max="15" inputmode="numeric"></div>
+        <div><label for="t_tAntes">Antes do vencimento</label><textarea id="t_tAntes" data-t="tAntes"></textarea></div>
+        <div><label for="t_tHoje">No dia do vencimento</label><textarea id="t_tHoje" data-t="tHoje"></textarea></div>
+        <div><label for="t_tVenc">Depois de vencido</label><textarea id="t_tVenc" data-t="tVenc"></textarea></div>
+        <button class="btn sm" id="t_reset" type="button" style="justify-self:start">Voltar às mensagens padrão</button>
+      </div>
+    </details>
+  </div>
+</section>
+
+<dialog id="dGen"><form method="dialog" id="fGen">
+  <h3>Gerar parcelas</h3>
+  <div><label for="g_q">Orçamento</label><select id="g_q"></select></div>
+  <div class="grid2">
+    <div><label for="g_n">Nº de parcelas</label><input id="g_n" type="number" min="1" max="24" value="3" inputmode="numeric"></div>
+    <div><label for="g_d">1º vencimento</label><input id="g_d" type="date"></div>
+    <div><label for="g_i">Intervalo</label><select id="g_i"><option value="30">Mensal (30 dias)</option><option value="15">Quinzenal</option><option value="7">Semanal</option></select></div>
+    <div><label for="g_f">Forma</label><select id="g_f"><option>Boleto</option><option>PIX</option><option>Transferência</option></select></div>
+  </div>
+  <div class="prev" id="g_prev"></div>
+  <div class="row"><button class="btn" value="cancel" formnovalidate>Cancelar</button><button class="btn pri" id="g_ok" value="ok">Criar parcelas</button></div>
+</form></dialog>
+
+<dialog id="dEd"><form method="dialog" id="fEd">
+  <h3 id="e_t">Parcela</h3>
+  <div class="grid2">
+    <div><label for="x_valor">Valor (R$)</label><input id="x_valor" type="number" min="0" step="0.01" inputmode="decimal"></div>
+    <div><label for="x_venc">Vencimento</label><input id="x_venc" type="date"></div>
+  </div>
+  <div><label for="x_linha">Linha digitável do boleto</label><input id="x_linha" placeholder="Cole aqui o código do boleto"></div>
+  <div><label for="x_link">Link do boleto (opcional)</label><input id="x_link" type="url" placeholder="https://…"></div>
+  <div><label for="x_pix">PIX copia e cola ou chave (opcional)</label><input id="x_pix" placeholder="Se vazio, usa a chave PIX da empresa"></div>
+  <div><label for="x_tel">WhatsApp do cliente</label><input id="x_tel" inputmode="tel"></div>
+  <div class="row"><button class="btn ghost" id="x_del" type="button" style="color:var(--no);margin-right:auto">Excluir</button><button class="btn" value="cancel" formnovalidate>Cancelar</button><button class="btn pri" value="ok">Salvar</button></div>
+</form></dialog>
+
+<!-- PRODUTOS -->
+<style>
+.ptab{width:100%;border-collapse:collapse}
+.ptab td,.ptab th{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.ptab th{font-size:13px;color:var(--mute)}
+.ptab input,.ptab select{min-height:40px;padding:6px 8px;font-size:15px}
+.ptab .pr{width:130px}
+@media(max-width:600px){.ptab .pr{width:100%}.ptab.stack td{padding:3px 0 3px 7em;border:0}.ptab.stack td:last-child{padding-top:8px}}
+.hd{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:24px 0 14px}
+.hd h2{font-size:clamp(28px,4vw,40px)}
+</style>
+<section class="view" id="v-produtos">
+  <div class="wrap">
+    <div class="hd"><div><h2>Catálogo de produtos</h2><p class="note" style="margin:4px 0 0">Preço de tabela usado nos orçamentos. Edite direto na linha; salva sozinho.</p></div>
+      <button class="btn pri" id="pAdd">+ Produto</button></div>
+    <div class="card" style="padding:4px 12px"><table class="ptab stack" id="ptab"><thead><tr><th>Produto</th><th>Categoria</th><th>Descrição curta</th><th>Preço (R$)</th><th></th></tr></thead><tbody></tbody></table></div>
+    <p class="note">Produtos e preços iniciais são exemplos — troque pelos reais.</p>
+  </div>
+</section>
+
+<!-- EMPRESA -->
+<section class="view" id="v-empresa">
+  <div class="wrap" style="max-width:820px">
+    <div class="hd"><div><h2>Dados da empresa</h2><p class="note" style="margin:4px 0 0">Aparecem no cabeçalho e rodapé de cada proposta.</p></div></div>
+    <div class="card box"><div class="grid2" id="empF"></div></div>
+  </div>
+</section>
+
+<div class="toast" id="toast"><span id="tmsg"></span><button id="tundo" hidden>Desfazer</button></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const brl=n=>(+n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const brlK=n=>n>=1e6?'R$ '+(n/1e6).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mi':n>=1e4?'R$ '+Math.round(n/1e3)+' mil':brl(n);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fdate=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d+'/'+m+'/'+y};
+const addDays=(s,n)=>{const[y,m,d]=s.split('-').map(Number);const t=new Date(y,m-1,d+n);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const CATS=['Line array','Subwoofer','Monitor','Acessórios'];
+const ST={rascunho:'Rascunho',enviado:'Enviado',aprovado:'Aprovado',recusado:'Recusado'};
+const ICON={Subwoofer:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><rect x="6" y="6" width="52" height="52" rx="4"/><circle cx="32" cy="32" r="18"/><circle cx="32" cy="32" r="7"/></svg>',Monitor:'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 46 L14 14 H58 V46 Z"/><circle cx="30" cy="31" r="9"/><rect x="44" y="24" width="8" height="14"/></svg>','Acessórios':'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><rect x="8" y="18" width="48" height="34" rx="3"/><path d="M22 18v-6h20v6M8 30h48"/><circle cx="32" cy="36" r="3"/></svg>','Line array':'<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3"><path d="M8 10h48v14H8zM10 26h44v14H10zM13 42h38v12H13z"/></svg>'};
+
+// Demo used only when the shared database isn't available (e.g. preview)
+const DEMO_P=[
+ {id:'la210',nome:'VR LA-210',cat:'Line array',desc:'Line array 2x10" + driver de titânio, passivo',preco:6900,img:'p-line.jpg'},
+ {id:'la212',nome:'VR LA-212',cat:'Line array',desc:'Line array 2x12" para médio/grande porte',preco:8900,img:'p-stack.jpg'},
+ {id:'la208',nome:'VR LA-208',cat:'Line array',desc:'Line array compacto 2x8", ideal p/ eventos',preco:4800,img:'p-side.jpg'},
+ {id:'sb118',nome:'VR SB-118',cat:'Subwoofer',desc:'Subwoofer 1x18" bass reflex',preco:5400,img:''},
+ {id:'sb218',nome:'VR SB-218',cat:'Subwoofer',desc:'Subwoofer 2x18" alta pressão',preco:9800,img:''},
+ {id:'mn12',nome:'VR MN-12',cat:'Monitor',desc:'Monitor de palco 12" + driver',preco:3200,img:''},
+ {id:'case2',nome:'Case p/ 2 line arrays',cat:'Acessórios',desc:'Case em compensado com rodízios',preco:1650,img:''},
+ {id:'bump',nome:'Bumper de içamento',cat:'Acessórios',desc:'Grid em aço para até 8 caixas',preco:2300,img:''},
+ {id:'cabo',nome:'Cabo Speakon 10 m',cat:'Acessórios',desc:'Cabo 4x2,5 mm² com conectores',preco:180,img:''}];
+const DEMO_E={nome:'VR Audio',cnpj:'',tel:'',email:'',end:'',site:'',garantia:'12 meses contra defeitos de fabricação'};
+
+let db=null,P=[],Q=[],R=[],E={...DEMO_E},live=false;
+let cur=null,cat='Todos',qfilt='todos',lastDel=null,downloads=null;
+
+// local fallback
+const LS='vr-orc-v1';
+const lsLoad=()=>{try{const j=JSON.parse(localStorage.getItem(LS)||'null');if(j){P=j.P||P;Q=j.Q||Q;E=j.E||E;R=j.R||R}}catch(e){}};
+const lsSave=()=>{if(live)return;try{localStorage.setItem(LS,JSON.stringify({P,Q,E,R}))}catch(e){}};
+P=DEMO_P.map(p=>({...p}));lsLoad();
+
+const toast=(m,undo)=>{const t=$('#toast');$('#tmsg').textContent=m;$('#tundo').hidden=!undo;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),undo?6000:2600)};
+
+// ---------- persistence
+async function putQ(q){q.upd=Date.now();const i=Q.findIndex(x=>x.id===q.id);if(i<0)Q.push(q);else Q[i]=q;lsSave();if(db){try{await db.doc('orcamentos/'+q.id).set(JSON.parse(JSON.stringify(q)))}catch(e){toast('Não consegui salvar online: '+(e.message||e))}}}
+async function delQ(id){Q=Q.filter(x=>x.id!==id);lsSave();if(db){try{await db.doc('orcamentos/'+id).delete()}catch(e){}}}
+const pT={};
+function putP(p,now){const i=P.findIndex(x=>x.id===p.id);if(i<0)P.push(p);else P[i]=p;lsSave();if(!db)return;clearTimeout(pT[p.id]);const go=()=>db.doc('produtos/'+p.id).set({...p}).catch(()=>{});now?go():pT[p.id]=setTimeout(go,600)}
+async function delP(id){P=P.filter(x=>x.id!==id);lsSave();if(db)try{await db.doc('produtos/'+id).delete()}catch(e){}}
+let eT;function putE(){lsSave();if(!db)return;clearTimeout(eT);eT=setTimeout(()=>db.doc('config/empresa').set({...E}).catch(()=>{}),600)}
+
+// ---------- totals
+function calc(q){const sub=q.itens.reduce((s,i)=>s+i.qtd*i.preco,0);const d=sub*(+q.desc||0)/100;const f=+q.frete||0;return{sub,d,f,tot:sub-d+f}}
+const nextNum=()=>Q.reduce((m,q)=>Math.max(m,+q.num||0),0)+1;
+const numS=q=>'Nº '+String(q.num).padStart(4,'0');
+const blank=()=>({id:uid(),num:nextNum(),data:today(),status:'rascunho',cli:{nome:'',emp:'',tel:'',mail:'',doc:'',cid:''},itens:[],desc:0,frete:0,pag:'50% de entrada + 50% na entrega',prazo:'20 a 30 dias úteis',val:15,fretet:'CIF — incluso',obs:''});
+
+// ---------- dashboard
+function renderDash(){
+  const m=today().slice(0,7);
+  const open=Q.filter(q=>q.status==='enviado');const apm=Q.filter(q=>q.status==='aprovado'&&(q.data||'').slice(0,7)===m);
+  const dec=Q.filter(q=>q.status==='aprovado'||q.status==='recusado');
+  const so=open.reduce((s,q)=>s+calc(q).tot,0);
+  $('#k1').textContent=brlK(so);$('#k2').textContent=brlK(apm.reduce((s,q)=>s+calc(q).tot,0));
+  $('#k3').textContent=dec.length?Math.round(Q.filter(q=>q.status==='aprovado').length/dec.length*100)+'%':'—';
+  $('#heroT').innerHTML=open.length?`<b>${esc(brlK(so))}</b> em propostas aguardando resposta`:'Propostas <b>VR Audio</b>';
+  $('#heroS').textContent=open.length?`${open.length} orçamento${open.length>1?'s':''} enviado${open.length>1?'s':''} — acompanhe e feche.`:'Monte, envie e acompanhe cada orçamento num só lugar.';
+  const cnt=k=>k==='todos'?Q.length:Q.filter(q=>q.status===k).length;
+  $('#qf').innerHTML=['todos',...Object.keys(ST)].map(k=>`<button data-f="${k}" class="${qfilt===k?'on':''}">${k==='todos'?'Todos':ST[k]} · ${cnt(k)}</button>`).join('');
+  const s=$('#qs').value.trim().toLowerCase();
+  const L=Q.filter(q=>(qfilt==='todos'||q.status===qfilt)&&(!s||[q.cli.nome,q.cli.emp,q.cli.cid,String(q.num)].join(' ').toLowerCase().includes(s))).sort((a,b)=>(b.num||0)-(a.num||0));
+  $('#ql').innerHTML=L.length?L.map(q=>{const c=calc(q);const n=q.itens.reduce((s,i)=>s+i.qtd,0);return`<div class="card q" data-id="${esc(q.id)}">
+    <div><h3>${esc(q.cli.emp||q.cli.nome||'Sem cliente')}</h3><div class="meta">${esc(numS(q))} · ${esc(fdate(q.data))}${q.cli.cid?' · '+esc(q.cli.cid):''} · ${n} ${n===1?'item':'itens'}</div></div>
+    <div class="tot">${esc(brl(c.tot))}</div>
+    <div class="acts"><span class="chip s-${esc(q.status)}">${esc(ST[q.status]||q.status)}</span>
+      <select data-st aria-label="Mudar status">${Object.keys(ST).map(k=>`<option value="${k}" ${k===q.status?'selected':''}>${ST[k]}</option>`).join('')}</select>
+      <button class="btn sm" data-a="ver">Proposta</button><button class="btn sm" data-a="edit">Editar</button><button class="btn sm ghost" data-a="del" style="color:var(--no)">Excluir</button></div></div>`}).join('')
+   :`<div class="card empty">${Q.length?'Nenhum orçamento com esse filtro.':'Nenhum orçamento ainda.'}<br><br><a class="btn pri" href="#novo">+ Criar o primeiro</a></div>`;
+  badge();
+  $('#srcNote').textContent=live?'Salvo online — abre igual no celular e no computador.':'Modo local: os dados ficam só neste navegador.';
+}
+$('#qs').addEventListener('input',renderDash);
+$('#qf').addEventListener('click',e=>{const b=e.target.closest('[data-f]');if(b){qfilt=b.dataset.f;renderDash()}});
+$('#ql').addEventListener('change',e=>{if(!e.target.matches('[data-st]'))return;const q=Q.find(x=>x.id===e.target.closest('.q').dataset.id);q.status=e.target.value;putQ(q);renderDash();toast('Status: '+ST[q.status])});
+$('#ql').addEventListener('click',e=>{if(e.target.closest('select'))return;const el=e.target.closest('.q');if(!el)return;const q=Q.find(x=>x.id===el.dataset.id);const a=e.target.closest('[data-a]')?.dataset.a||'ver';
+  if(a==='del'){undoR=null;lastDel=JSON.parse(JSON.stringify(q));delQ(q.id);renderDash();toast('Orçamento '+numS(q)+' excluído',true);return}
+  cur=JSON.parse(JSON.stringify(q));location.hash=a==='edit'?'editor':'proposta'});
+$('#tundo').addEventListener('click',()=>{if(lastDel){putQ(lastDel);lastDel=null;renderDash();$('#toast').classList.remove('on')}});
+
+// ---------- editor
+const CF=['nome','emp','tel','mail','doc','cid'];
+function fillEditor(){const q=cur;$('#edT').textContent=(Q.some(x=>x.id===q.id)?'Editar orçamento ':'Novo orçamento ')+numS(q);
+  CF.forEach(k=>$('#c_'+k).value=q.cli[k]||'');$('#o_pag').value=q.pag;$('#o_prazo').value=q.prazo;$('#o_val').value=String(q.val);$('#o_frete_t').value=q.fretet;$('#o_obs').value=q.obs||'';$('#o_desc').value=q.desc||0;$('#o_frete').value=q.frete||0;
+  renderCats();renderPG();renderItems()}
+function readEditor(){const q=cur;CF.forEach(k=>q.cli[k]=$('#c_'+k).value.trim());q.pag=$('#o_pag').value;q.prazo=$('#o_prazo').value;q.val=+$('#o_val').value;q.fretet=$('#o_frete_t').value;q.obs=$('#o_obs').value;q.desc=Math.min(100,Math.max(0,+$('#o_desc').value||0));q.frete=Math.max(0,+$('#o_frete').value||0)}
+function renderCats(){const cs=['Todos',...CATS.filter(c=>P.some(p=>p.cat===c))];$('#cats').innerHTML=cs.map(c=>`<button class="${c===cat?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}
+const thumb=p=>p.img?`<img src="${esc(p.img)}" alt="" loading="lazy">`:(ICON[p.cat]||ICON['Acessórios']);
+function renderPG(){const L=P.filter(p=>cat==='Todos'||p.cat===cat);
+  $('#pg').innerHTML=L.length?L.map(p=>{const n=cur.itens.filter(i=>i.pid===p.id).reduce((s,i)=>s+i.qtd,0);return`<button class="pc" data-p="${esc(p.id)}"><div class="im">${thumb(p)}</div><div class="t"><b>${esc(p.nome)}</b><small>${esc(brl(p.preco))}</small></div>${n?`<span class="n">${n}</span>`:''}</button>`}).join(''):'<p class="note">Nenhum produto no catálogo. Cadastre em Produtos.</p>'}
+function renderItems(){const I=cur.itens;
+  $('#items').innerHTML=I.length?I.map((i,k)=>`<div class="it" data-k="${k}"><div><div class="nm">${esc(i.nome)}</div><div class="ds">${esc(i.desc)}</div></div><div class="lt" data-lt>${esc(brl(i.qtd*i.preco))}</div>
+   <div class="row"><div style="flex:none"><label>Qtd</label><div class="step"><button data-q="-1" aria-label="Menos">−</button><input data-f="qtd" value="${i.qtd}" inputmode="numeric" aria-label="Quantidade"><button data-q="1" aria-label="Mais">+</button></div></div>
+   <div><label>Preço unit. (R$)</label><input data-f="preco" type="number" min="0" step="10" value="${i.preco}" inputmode="decimal"></div>
+   <button class="rm" data-rm>Remover</button></div></div>`).join(''):'<p class="note" style="margin:0">Nenhum item ainda — toque num produto acima.</p>';
+  renderSum()}
+function renderSum(){const c=calc(cur);$('#s_sub').textContent=brl(c.sub);$('#s_desc').textContent='– '+brl(c.d);$('#s_fre').textContent=brl(c.f);$('#s_tot').textContent=brl(c.tot);$('#m_tot').textContent=brl(c.tot)}
+$('#cats').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b){cat=b.dataset.c;renderCats();renderPG()}});
+$('#pg').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;const p=P.find(x=>x.id===b.dataset.p);const it=cur.itens.find(i=>i.pid===p.id);
+  if(it)it.qtd++;else cur.itens.push({pid:p.id,nome:p.nome,desc:p.desc,preco:p.preco,qtd:1});renderPG();renderItems();toast(p.nome+' adicionado')});
+$('#items').addEventListener('click',e=>{const r=e.target.closest('.it');if(!r)return;const i=cur.itens[+r.dataset.k];
+  if(e.target.closest('[data-rm]')){cur.itens.splice(+r.dataset.k,1);renderPG();renderItems();return}
+  const s=e.target.closest('[data-q]');if(s){i.qtd=Math.max(1,i.qtd+ +s.dataset.q);r.querySelector('[data-f=qtd]').value=i.qtd;r.querySelector('[data-lt]').textContent=brl(i.qtd*i.preco);renderSum();renderPG()}});
+$('#items').addEventListener('input',e=>{const f=e.target.dataset.f;if(!f)return;const r=e.target.closest('.it');const i=cur.itens[+r.dataset.k];
+  i[f]=f==='qtd'?Math.max(1,parseInt(e.target.value)||1):Math.max(0,+e.target.value||0);r.querySelector('[data-lt]').textContent=brl(i.qtd*i.preco);renderSum()});
+['o_desc','o_frete'].forEach(id=>$('#'+id).addEventListener('input',()=>{readEditor();renderSum()}));
+function valid(){if(!cur.cli.nome&&!cur.cli.emp){toast('Informe o nome do cliente');$('#c_nome').focus();return false}if(!cur.itens.length){toast('Adicione pelo menos um produto');return false}return true}
+$('#b_save').addEventListener('click',async()=>{readEditor();if(!cur.cli.nome&&!cur.cli.emp){toast('Informe o nome do cliente');$('#c_nome').focus();return}await putQ(JSON.parse(JSON.stringify(cur)));toast('Rascunho salvo');location.hash='orcamentos'});
+const toPrev=async()=>{readEditor();if(!valid())return;await putQ(JSON.parse(JSON.stringify(cur)));location.hash='proposta'};
+$('#b_prev').addEventListener('click',toPrev);$('#m_prev').addEventListener('click',toPrev);
+
+// ---------- proposal
+function propText(q){const c=calc(q);const L=[`*Proposta ${E.nome||'VR Audio'} — ${numS(q)}*`,'',`Olá${q.cli.nome?', '+q.cli.nome.split(' ')[0]:''}! Segue o orçamento solicitado:`,''];
+  q.itens.forEach(i=>L.push(`• ${i.qtd}x ${i.nome} — ${brl(i.qtd*i.preco)}`));L.push('',`Subtotal: ${brl(c.sub)}`);if(c.d)L.push(`Desconto (${q.desc}%): – ${brl(c.d)}`);if(c.f)L.push(`Frete: ${brl(c.f)}`);
+  L.push(`*Total: ${brl(c.tot)}*`,'',`Pagamento: ${q.pag}`,`Prazo: ${q.prazo}`,`Frete: ${q.fretet}`,`Validade: até ${fdate(addDays(q.data,q.val))}`);if(q.obs)L.push('',q.obs);L.push('','Qualquer dúvida, estou à disposição!');return L.join('\n')}
+function renderProp(){const q=cur,c=calc(q);
+  $('#paper').innerHTML=`<div class="ph"><img src="logo.png" alt="VR Audio"><div class="no">Proposta comercial<b>${esc(numS(q))}</b>${esc(fdate(q.data))} · válida até ${esc(fdate(addDays(q.data,q.val)))}</div></div>
+  <div class="bd"><div class="two"><div><div class="lb">CLIENTE</div><b>${esc(q.cli.emp||q.cli.nome)}</b><br>${q.cli.emp&&q.cli.nome?'A/C '+esc(q.cli.nome)+'<br>':''}${q.cli.doc?esc(q.cli.doc)+'<br>':''}${esc([q.cli.cid,q.cli.tel,q.cli.mail].filter(Boolean).join(' · '))}</div>
+   <div><div class="lb">FORNECEDOR</div><b>${esc(E.nome||'VR Audio')}</b><br>${E.cnpj?'CNPJ '+esc(E.cnpj)+'<br>':''}${esc([E.end,E.tel,E.email].filter(Boolean).join(' · '))}</div></div>
+  <table><thead><tr><th>Produto</th><th class="r">Qtd</th><th class="r uc">Unitário</th><th class="r">Total</th></tr></thead><tbody>${q.itens.map(i=>`<tr><td><b>${esc(i.nome)}</b><br><small>${esc(i.desc)}</small><small class="mu"><br>${esc(brl(i.preco))} cada</small></td><td class="r">${i.qtd}</td><td class="r uc">${esc(brl(i.preco))}</td><td class="r">${esc(brl(i.qtd*i.preco))}</td></tr>`).join('')}</tbody></table>
+  <div class="tots"><div><span>Subtotal</span><span>${esc(brl(c.sub))}</span></div>${c.d?`<div><span>Desconto (${esc(q.desc)}%)</span><span>– ${esc(brl(c.d))}</span></div>`:''}<div><span>Frete</span><span>${c.f?esc(brl(c.f)):esc(q.fretet.split(' —')[0])}</span></div><div class="g"><span>Total</span><span>${esc(brl(c.tot))}</span></div></div>
+  <div class="cond"><div><div class="lb">PAGAMENTO</div>${esc(q.pag)}</div><div><div class="lb">PRAZO DE FABRICAÇÃO</div>${esc(q.prazo)}</div><div><div class="lb">FRETE</div>${esc(q.fretet)}</div><div><div class="lb">GARANTIA</div>${esc(E.garantia||'—')}</div></div>
+  ${q.obs?`<div class="obs"><div class="lb">OBSERVAÇÕES</div>${esc(q.obs)}</div>`:''}
+  <div class="sig"><div>${esc(E.nome||'VR Audio')}</div><div>De acordo — ${esc(q.cli.emp||q.cli.nome)}</div></div></div>
+  <div class="ft"><span>${esc(E.site||'')}</span><span>Feito com som de verdade. Fabricação nacional.</span></div>`;
+  const ph=(q.cli.tel||'').replace(/\D/g,'');const full=ph?(ph.length<=11?'55'+ph:ph):'';
+  $('#p_wa').href='https://wa.me/'+full+'?text='+encodeURIComponent(propText(q));
+  $('#p_mail').href='mailto:'+encodeURIComponent(q.cli.mail||'')+'?subject='+encodeURIComponent(`Proposta ${E.nome||'VR Audio'} ${numS(q)}`)+'&body='+encodeURIComponent(propText(q).replace(/\*/g,''));
+  $('#p_hint').textContent=(ph?'WhatsApp: '+q.cli.tel:'Sem WhatsApp cadastrado — você escolhe o contato ao abrir.')+(q.cli.mail?' · E-mail: '+q.cli.mail:'');
+  $('#p_st').value=q.status;$('#p_pdf').hidden=!downloads;$('#p_cob').hidden=q.status!=='aprovado'}
+const markSent=()=>{if(cur.status==='rascunho'){cur.status='enviado';$('#p_st').value='enviado';putQ(JSON.parse(JSON.stringify(cur)))}};
+$('#p_wa').addEventListener('click',markSent);$('#p_mail').addEventListener('click',()=>{markSent();toast('Abrindo seu e-mail…')});
+$('#p_copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(propText(cur));toast('Texto copiado — é só colar');markSent()}catch(e){toast('Não deu para copiar aqui')}});
+$('#p_st').addEventListener('change',e=>{cur.status=e.target.value;$('#p_cob').hidden=cur.status!=='aprovado';putQ(JSON.parse(JSON.stringify(cur)));toast('Status: '+ST[cur.status])});
+$('#p_edit').addEventListener('click',()=>location.hash='editor');
+$('#p_dup').addEventListener('click',()=>{const n=JSON.parse(JSON.stringify(cur));Object.assign(n,{id:uid(),num:nextNum(),data:today(),status:'rascunho'});cur=n;location.hash='editor';toast('Cópia criada — '+numS(n))});
+$('#p_pdf').addEventListener('click',async()=>{const b=$('#p_pdf');if(!window.html2pdf){toast('Gerador de PDF ainda carregando…');return}b.disabled=true;b.textContent='Gerando PDF…';
+  try{const box=document.createElement('div');box.style.cssText='position:fixed;left:-10000px;top:0;width:794px';const cl=$('#paper').cloneNode(true);cl.style.cssText='max-width:none;width:794px;border-radius:0;box-shadow:none';cl.classList.add('pdf');box.appendChild(cl);document.body.appendChild(box);
+   const blob=await html2pdf().set({margin:0,image:{type:'jpeg',quality:.95},html2canvas:{scale:2,windowWidth:794,useCORS:true},jsPDF:{unit:'px',format:[794,1123],hotfixes:['px_scaling']},pagebreak:{mode:['avoid-all']}}).from(cl).outputPdf('blob');box.remove();
+   const fn=`Proposta VR Audio ${String(cur.num).padStart(4,'0')} - ${(cur.cli.emp||cur.cli.nome).replace(/[^\p{L}\p{N} _.-]/gu,'')}.pdf`;
+   await downloads.save({filename:fn,data:blob});toast('PDF salvo');markSent()}catch(e){toast(e&&e.name==='AbortError'?'Download cancelado':'Não foi possível salvar o PDF')}
+  b.disabled=false;b.textContent='Baixar PDF'});
+
+// ---------- products
+function renderProds(){$('#ptab tbody').innerHTML=P.length?P.map(p=>`<tr data-id="${esc(p.id)}"><td><input data-f="nome" value="${esc(p.nome)}" aria-label="Nome"></td><td><select data-f="cat" aria-label="Categoria">${CATS.map(c=>`<option ${c===p.cat?'selected':''}>${c}</option>`).join('')}</select></td><td><input data-f="desc" value="${esc(p.desc)}" aria-label="Descrição"></td><td><input class="pr" data-f="preco" type="number" min="0" step="10" value="${esc(p.preco)}" inputmode="decimal" aria-label="Preço"></td><td><button class="btn sm ghost" data-del style="color:var(--no)">Excluir</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">Catálogo vazio — toque em “+ Produto”.</td></tr>'}
+$('#ptab').addEventListener('input',e=>{const f=e.target.dataset.f;if(!f)return;const p=P.find(x=>x.id===e.target.closest('tr').dataset.id);p[f]=f==='preco'?Math.max(0,+e.target.value||0):e.target.value;putP(p)});
+$('#ptab').addEventListener('click',e=>{if(!e.target.closest('[data-del]'))return;const id=e.target.closest('tr').dataset.id;delP(id);renderProds();toast('Produto removido')});
+$('#pAdd').addEventListener('click',()=>{const p={id:uid(),nome:'Novo produto',cat:'Line array',desc:'',preco:0,img:''};putP(p,true);renderProds();const i=document.querySelector(`tr[data-id="${p.id}"] input`);i.focus();i.select()});
+
+// ---------- company
+const EF=[['nome','Nome da empresa'],['cnpj','CNPJ'],['tel','Telefone / WhatsApp'],['email','E-mail'],['end','Endereço / cidade'],['site','Site ou Instagram'],['pix','Chave PIX (para lembretes)'],['garantia','Garantia padrão']];
+function renderEmp(){$('#empF').innerHTML=EF.map(([k,l])=>`<div><label for="e_${k}">${l}</label><input id="e_${k}" data-k="${k}" value="${esc(E[k]||'')}"></div>`).join('')}
+$('#empF').addEventListener('input',e=>{const k=e.target.dataset.k;if(k){E[k]=e.target.value;putE()}});
+
+
+// ---------- recebimentos
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const dias=v=>Math.round((pd(v)-pd(today()))/864e5);
+const DEF_T={dAviso:2,
+ tAntes:'Olá, {nome}! Tudo bem?\n\nPassando só para lembrar que a parcela {parcela} do seu pedido {empresa} ({pedido}), no valor de {valor}, vence em {dias} — {vencimento}.\n\n{pagamento}\n\nSe já pagou, é só desconsiderar. Obrigado!',
+ tHoje:'Olá, {nome}! Tudo bem?\n\nHoje ({vencimento}) vence a parcela {parcela} do seu pedido {empresa}, no valor de {valor}.\n\n{pagamento}\n\nQualquer dúvida, estamos à disposição.',
+ tVenc:'Olá, {nome}, tudo bem?\n\nVimos que a parcela {parcela} do seu pedido {empresa} ({pedido}), de {valor}, venceu em {vencimento}. Deve ter sido só um esquecimento, então deixo aqui para facilitar:\n\n{pagamento}\n\nSe já pagou, pode nos mandar o comprovante e desconsiderar esta mensagem. Obrigado!'};
+const T=()=>({...DEF_T,...(E.tpl||{})});
+function sit(p){if(p.status==='pago')return'pago';const d=dias(p.venc);return d<0?'venc':d===0?'hoje':d<=(+T().dAviso||2)?'antes':'futuro'}
+function needs(p){const s=sit(p);if(s==='pago'||s==='futuro')return false;const L=p.lembretes||[];if(s==='venc'){const l=L.filter(x=>x.tipo==='venc').map(x=>x.data).sort().pop();return!l||dias(l)<=-3}return!L.some(x=>x.tipo===s)}
+function payBlock(p){const L=[];if(p.linha)L.push('Linha digitável do boleto:\n'+p.linha);if(p.link)L.push('Boleto: '+p.link);const px=p.pix||E.pix;if(px)L.push('PIX: '+px);return L.join('\n\n')||'Se precisar da 2ª via do boleto, é só me avisar.'}
+function msg(p){const s=sit(p),t=T(),d=dias(p.venc);const tpl=s==='venc'?t.tVenc:s==='hoje'?t.tHoje:t.tAntes;
+ const m={nome:((p.cli.nome||p.cli.emp||'').replace(/\s*\(.*\)/,'').split(' ')[0]),valor:brl(p.valor),vencimento:fdate(p.venc),dias:d===1?'1 dia':d+' dias',parcela:p.n+'/'+p.de,pedido:'Nº '+String(p.num).padStart(4,'0'),pagamento:payBlock(p),empresa:E.nome||'VR Audio'};
+ return tpl.replace(/\{(\w+)\}/g,(x,k)=>k in m?m[k]:x)}
+const wa=(tel,txt)=>{const ph=(tel||'').replace(/\D/g,'');return'https://wa.me/'+(ph?(ph.length<=11?'55'+ph:ph):'')+'?text='+encodeURIComponent(txt)};
+function lab(p){const s=sit(p),d=dias(p.venc);return s==='pago'?'Pago em '+fdate(p.pagoEm||p.venc):s==='venc'?'Venceu há '+(-d)+(d===-1?' dia':' dias'):s==='hoje'?'Vence hoje':'Vence em '+d+(d===1?' dia':' dias')}
+function badge(){const n=R.filter(needs).length;const b=$('#nbdg');b.hidden=!n;b.textContent=n}
+async function putR(p){p.upd=Date.now();const i=R.findIndex(x=>x.id===p.id);if(i<0)R.push(p);else R[i]=p;lsSave();badge();if(db){try{await db.doc('parcelas/'+p.id).set(JSON.parse(JSON.stringify(p)))}catch(e){toast('Não consegui salvar online')}}}
+async function delR(id){R=R.filter(x=>x.id!==id);lsSave();badge();if(db)try{await db.doc('parcelas/'+id).delete()}catch(e){}}
+function pcard(p,hl){const s=sit(p),open=s!=='pago';const last=(p.lembretes||[]).map(x=>x.data).sort().pop();
+ return`<div class="card pa${hl?' hl':''}" data-id="${esc(p.id)}"><div><h3>${esc(p.cli.emp||p.cli.nome)}</h3><div class="meta">${esc('Nº '+String(p.num).padStart(4,'0'))} · parcela ${esc(p.n+'/'+p.de)} · vence ${esc(fdate(p.venc))}${p.forma?' · '+esc(p.forma):''}</div></div>
+ <div class="tot">${esc(brl(p.valor))}</div>
+ <div class="acts"><span class="chip c-${s}">${esc(lab(p))}</span>${last?`<span class="note">Lembrado ${last===today()?'hoje':'em '+esc(fdate(last))}</span>`:''}${open&&!p.linha&&!p.link&&!p.pix&&!E.pix?'<span class="note" style="color:var(--warn)">Falta o boleto</span>':''}
+ <span style="flex:1"></span>${open?`<a class="btn sm wa" data-a="wa" href="${esc(wa(p.cli.tel,msg(p)))}" target="_blank" rel="noopener">Lembrar no WhatsApp</a><button class="btn sm" data-a="pago">Marcar pago</button>`:'<button class="btn sm ghost" data-a="reab">Desfazer pagamento</button>'}<button class="btn sm ghost" data-a="ed">Editar</button></div></div>`}
+function renderRec(){const op=R.filter(p=>p.status!=='pago');const m=today().slice(0,7);
+ const atr=op.filter(p=>dias(p.venc)<0).reduce((s,p)=>s+p.valor,0),sem=op.filter(p=>{const d=dias(p.venc);return d>=0&&d<=7}).reduce((s,p)=>s+p.valor,0);
+ $('#r1').textContent=brlK(atr);$('#r2').textContent=brlK(sem);$('#r3').textContent=brlK(R.filter(p=>p.status==='pago'&&(p.pagoEm||'').slice(0,7)===m).reduce((s,p)=>s+p.valor,0));
+ const qu=op.filter(needs).sort((a,b)=>a.venc<b.venc?-1:1);
+ $('#rT').innerHTML=qu.length?`<b>${qu.length}</b> cliente${qu.length>1?'s':''} para lembrar hoje`:atr?`<b>${esc(brlK(atr))}</b> em atraso`:'Recebimentos <b>em dia</b>';
+ $('#rS').textContent=qu.length?'Toque em “Lembrar no WhatsApp” e a mensagem já vai pronta, com o boleto.':'Ninguém para lembrar hoje. As próximas parcelas aparecem aqui na hora certa.';
+ $('#rqN').textContent=qu.length;
+ $('#rq').innerHTML=qu.length?qu.map(p=>pcard(p,1)).join(''):'<div class="card empty">Tudo certo por hoje.</div>';
+ const rest=op.filter(p=>!needs(p)).sort((a,b)=>a.venc<b.venc?-1:1);
+ $('#ra').innerHTML=rest.length?rest.map(p=>pcard(p)).join(''):`<div class="card empty">${R.length?'Nada mais em aberto.':'Nenhuma parcela ainda. Aprove um orçamento e toque em “Gerar parcelas”.'}</div>`;
+ const pg=R.filter(p=>p.status==='pago').sort((a,b)=>(b.pagoEm||'')<(a.pagoEm||'')?-1:1).slice(0,20);
+ $('#rp').innerHTML=pg.length?pg.map(p=>pcard(p)).join(''):'<p class="note">Nenhum pagamento registrado ainda.</p>';
+ const t=T();document.querySelectorAll('[data-t]').forEach(el=>{if(document.activeElement!==el)el.value=t[el.dataset.t]});badge()}
+let undoR=null;
+document.querySelectorAll('#rq,#ra,#rp').forEach(box=>box.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const el=b.closest('.pa');const p=R.find(x=>x.id===el.dataset.id);const a=b.dataset.a;
+ if(a==='wa'){const s=sit(p);p.lembretes=[...(p.lembretes||[]),{tipo:s==='futuro'?'antes':s,data:today()}];putR(p);setTimeout(renderRec,400);toast('Lembrete registrado');return}
+ if(a==='pago'){undoR=JSON.parse(JSON.stringify(p));p.status='pago';p.pagoEm=today();putR(p);renderRec();lastDel=null;toast('Parcela '+p.n+'/'+p.de+' marcada como paga',true);return}
+ if(a==='reab'){p.status='aberto';delete p.pagoEm;putR(p);renderRec();return}
+ if(a==='ed')openEd(p)}));
+$('#tundo').addEventListener('click',()=>{if(undoR){putR(undoR);undoR=null;renderRec();$('#toast').classList.remove('on')}});
+document.querySelector('#v-recebimentos details').addEventListener('input',e=>{const k=e.target.dataset.t;if(!k)return;E.tpl={...T(),[k]:k==='dAviso'?Math.max(1,+e.target.value||2):e.target.value};putE();badge()});
+$('#t_reset').addEventListener('click',()=>{E.tpl={...DEF_T};putE();renderRec();toast('Mensagens padrão restauradas')});
+// gerar
+const dGen=$('#dGen');
+function openGen(qid){const L=Q.filter(q=>q.status==='aprovado'||q.id===qid).sort((a,b)=>b.num-a.num);
+ if(!L.length){toast('Aprove um orçamento primeiro');return}
+ $('#g_q').innerHTML=L.map(q=>`<option value="${esc(q.id)}">${esc(numS(q)+' — '+(q.cli.emp||q.cli.nome)+' — '+brl(calc(q).tot))}</option>`).join('');
+ $('#g_q').value=qid&&L.some(q=>q.id===qid)?qid:L[0].id;
+ const n=(Q.find(q=>q.id===$('#g_q').value)||{}).pag||'';$('#g_n').value=/10x/.test(n)?1:/50%/.test(n)?2:/30\/60\/90/.test(n)?3:1;
+ $('#g_d').value=addDays(today(),/30\/60\/90/.test(n)?30:7);genPrev();dGen.returnValue='';dGen.showModal()}
+function genPlan(){const q=Q.find(x=>x.id===$('#g_q').value);const n=Math.min(24,Math.max(1,parseInt($('#g_n').value)||1));const d0=$('#g_d').value||today();const iv=+$('#g_i').value;
+ const tot=Math.round(calc(q).tot*100);const base=Math.floor(tot/n);return{q,L:Array.from({length:n},(_,i)=>({venc:addDays(d0,i*iv),valor:(i===n-1?tot-base*(n-1):base)/100}))}}
+function genPrev(){const{q,L}=genPlan();const ex=R.filter(p=>p.qid===q.id).length;
+ $('#g_prev').innerHTML=L.map((p,i)=>`<div><span>${i+1}/${L.length} · ${esc(fdate(p.venc))}</span><b>${esc(brl(p.valor))}</b></div>`).join('')+(ex?`<p class="note" style="margin:8px 0 0;color:var(--warn)">Este pedido já tem ${ex} parcela${ex>1?'s':''} cadastrada${ex>1?'s':''}.</p>`:'')}
+['g_q','g_n','g_d','g_i'].forEach(id=>$('#'+id).addEventListener('input',genPrev));
+dGen.addEventListener('close',async()=>{if(dGen.returnValue!=='ok')return;const{q,L}=genPlan();const f=$('#g_f').value;
+ for(const[i,x]of L.entries())await putR({id:uid(),qid:q.id,num:q.num,cli:{nome:q.cli.nome,emp:q.cli.emp,tel:q.cli.tel,mail:q.cli.mail},n:i+1,de:L.length,valor:x.valor,venc:x.venc,forma:f,linha:'',link:'',pix:'',status:'aberto',lembretes:[]});
+ location.hash='recebimentos';renderRec();toast(L.length+' parcela'+(L.length>1?'s criadas':' criada')+' — cole o boleto em “Editar”')});
+$('#rNew').addEventListener('click',()=>openGen());
+$('#p_cob').addEventListener('click',()=>openGen(cur.id));
+// editar parcela
+const dEd=$('#dEd');let edP=null;
+function openEd(p){edP=p;$('#e_t').textContent=(p.cli.emp||p.cli.nome)+' · parcela '+p.n+'/'+p.de;$('#x_valor').value=p.valor;$('#x_venc').value=p.venc;$('#x_linha').value=p.linha||'';$('#x_link').value=p.link||'';$('#x_pix').value=p.pix||'';$('#x_tel').value=p.cli.tel||'';dEd.returnValue='';dEd.showModal()}
+dEd.addEventListener('close',()=>{if(dEd.returnValue!=='ok'||!edP)return;const p=edP;p.valor=Math.max(0,+$('#x_valor').value||0);if($('#x_venc').value&&$('#x_venc').value!==p.venc){p.venc=$('#x_venc').value;p.lembretes=[]}
+ p.linha=$('#x_linha').value.trim();const lk=$('#x_link').value.trim();p.link=/^https?:\/\//.test(lk)?lk:'';p.pix=$('#x_pix').value.trim();p.cli.tel=$('#x_tel').value.trim();putR(p);renderRec();toast('Parcela salva')});
+$('#x_del').addEventListener('click',()=>{if(!edP)return;undoR=JSON.parse(JSON.stringify(edP));delR(edP.id);edP=null;dEd.close();renderRec();toast('Parcela excluída',true)});
+
+// ---------- routing
+function route(){let v=location.hash.slice(1)||'orcamentos';
+  if(v==='novo'){cur=blank();cat='Todos';history.replaceState(null,'','#editor');v='editor'}
+  if((v==='editor'||v==='proposta')&&!cur)v='orcamentos';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v||(v==='editor'&&a.dataset.v==='novo')));
+  if(v==='orcamentos')renderDash();if(v==='editor')fillEditor();if(v==='proposta')renderProp();if(v==='produtos')renderProds();if(v==='recebimentos')renderRec();if(v==='empresa')renderEmp();
+  window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+
+// ---------- online data
+(async()=>{try{
+  downloads=await claude.use('downloads');if(downloads&&location.hash==='#proposta')$('#p_pdf').hidden=false;
+  db=await claude.use('db');if(!db)return;
+  const busy=()=>document.activeElement&&document.activeElement.matches('input,textarea,select');
+  const view=()=>location.hash.slice(1)||'orcamentos';
+  db.collection('orcamentos').onSnapshot(s=>{live=true;Q=s.docs.map(d=>({...d.data(),id:d.id}));if(view()==='orcamentos')renderDash()},()=>{});
+  db.collection('produtos').onSnapshot(s=>{live=true;const n=s.docs.map(d=>({...d.data(),id:d.id}));if(!n.length&&s.metadata&&s.metadata.fromCache)return;P=n;const v=view();if(v==='produtos'&&!busy())renderProds();if(v==='editor'){renderCats();renderPG()}},()=>{});
+  db.doc('config/empresa').onSnapshot(s=>{if(s.exists){E={...DEMO_E,...s.data()};if(view()==='empresa'&&!busy())renderEmp();if(view()==='recebimentos'&&!busy())renderRec()}},()=>{});
+  db.collection('parcelas').onSnapshot(s=>{live=true;R=s.docs.map(d=>({...d.data(),id:d.id}));badge();if(view()==='recebimentos'&&!document.querySelector('dialog[open]'))renderRec()},()=>{});
+}catch(e){}})();
+}
+</script>
+</body>
+</html>
